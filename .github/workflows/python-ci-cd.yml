@@ -3,6 +3,7 @@ name: Python CI/CD
 on:
   push:           # branch or tag push on *this* repo
   pull_request:   # PR on *this or forked* repo
+  merge_group:    # merge queue commits; required checks must report here
 
 jobs:
   python-ci-cd:
