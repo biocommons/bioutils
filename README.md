@@ -15,6 +15,22 @@ This project is a product of the [biocommons](https://biocommons.org/) community
 - **Github repository**: <https://github.com/biocommons/bioutils/>
 - **Documentation** <https://biocommons.github.io/bioutils/>
 
+### Modules
+
+- `bioutils.accessions`: parse accessions, infer namespaces
+- `bioutils.assemblies`: human assembly information (from NCBI/GRCh)
+- `bioutils.coordinates`: interconvert human/hgvs, continuous and interbase coordinates
+- `bioutils.cytobands`: map cytobands to coordinates (from UCSC cytoband tables)
+- `bioutils.digests`: implementations of various digests
+- `bioutils.normalize`: allele normalization (left shuffle, right shuffle, expanded, vcf)
+- `bioutils.par`: pseudoautosomal region (PAR) coordinates for human assemblies
+- `bioutils.seqfetcher`: fetch sequences from NCBI and Ensembl
+- `bioutils.sequences`: functions and lookup tables for nucleic acid and amino acid sequences
+
+### NCBI API key
+
+To use an NCBI E-Utilities API key, set the `NCBI_API_KEY` environment variable; `seqfetcher` adds it to E-Utilities requests.
+
 ## Getting Help
 
 - 🐛 **Bug reports**: [Open an issue](../../issues/new?template=bug_report.md)
