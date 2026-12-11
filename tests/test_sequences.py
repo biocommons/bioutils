@@ -2,7 +2,7 @@ import itertools
 
 import pytest
 
-from bioutils.sequences import TranslationTable, translate_cds
+from bioutils.sequences import TranslationTable, complement, reverse_complement, translate_cds
 
 
 def test_translate_examples():
@@ -115,3 +115,21 @@ def test_degenerate_codons_match_iupac_expansion(table):
         aas = {base[b1 + b2 + b3] for b1 in iupac[c1] for b2 in iupac[c2] for b3 in iupac[c3]}
         expected = next(iter(aas)) if len(aas) == 1 else "X"
         assert translate_cds(codon, translation_table=table) == expected
+
+
+def test_complement():
+    assert complement("ACGT") == "TGCA"
+    assert complement("RYKMBVDH") == "YRMKVBHD"
+    assert complement("SWN") == "SWN"
+    assert complement("acgtrykmbvdhswn") == "tgcayrmkvbhdswn"
+    assert complement("AcGt") == "TgCa"
+    assert complement("A-C*") == "T-G*"
+    assert complement("") == ""
+    assert complement(None) is None
+
+
+def test_reverse_complement():
+    assert reverse_complement("ATCG") == "CGAT"
+    assert reverse_complement("GY") == "RC"
+    assert reverse_complement("ARTD") == "HAYT"
+    assert reverse_complement(None) is None
