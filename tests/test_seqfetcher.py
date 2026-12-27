@@ -125,6 +125,26 @@ def test_fetch_seq_ncbi_retry_logging(api_key, caplog, monkeypatch):
     sleep.assert_called_once_with(1)
 
 
+@pytest.mark.parametrize(
+    ("ac", "db"),
+    [
+        ("NP_056374.2", "protein"),
+        ("NM_000551.3", "nucleotide"),
+        ("AB012345.1", "nucleotide"),
+        ("CP068277.2", "nucleotide"),  # GenBank accession of T2T-CHM13v2.0 chromosome 1
+        ("AP006221.1", "nucleotide"),
+    ],
+)
+def test_fetch_seq_ncbi_db(ac, db, monkeypatch):
+    """only RefSeq accessions like NP_ are proteins, not every accession with a P in second place"""
+    get = Mock(return_value=Mock(ok=True, text=">" + ac + "\nACGT\n"))
+    monkeypatch.setattr("bioutils.seqfetcher.requests.get", get)
+
+    assert fetch_seq(ac, 0, 4) == "ACGT"
+
+    assert f"db={db}&id={ac}&" in get.call_args.args[0]
+
+
 @vcr.use_cassette
 @pytest.mark.network
 def test_fetch_seq_errors():
