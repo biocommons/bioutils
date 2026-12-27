@@ -214,7 +214,8 @@ def _fetch_seq_ncbi(ac, start_i=None, end_i=None):
         True
     """
 
-    db = "protein" if ac[1] == "P" else "nucleotide"
+    # RefSeq proteins (NP_) only: the P of GenBank CP068277.2 does not mean protein
+    db = "protein" if ac[1:3] == "P_" else "nucleotide"
     url_fmt = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db={db}&id={ac}&rettype=fasta"
 
     if start_i is None or end_i is None:
